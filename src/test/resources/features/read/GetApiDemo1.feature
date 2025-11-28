@@ -34,6 +34,7 @@ Feature: Get api demo
     And print response
 
   # Get with assertions
+  
   Scenario: Get Demo 4
     Given path '/users'
     And param page = 2
@@ -78,16 +79,7 @@ Feature: Get api demo
     """
     
     #Get with fuzzy for users in the list 
-    And match each reponse.data == 
-    {
-    
-    id: '#number',
-   email: '#String',
-   first_name: '#String',
-   last_name: '#String',
-   avatar: '#String' 
-    
-    }
+    And match each reponse.data == {id: '#number', email: '#String', first_name: '#String', ast_name: '#String', avatar: '#String' }
     
     
     

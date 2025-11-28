@@ -2,6 +2,8 @@ package execution.scenarios;
 
 import com.intuit.karate.Results;
 import com.intuit.karate.Runner;
+import com.linecorp.armeria.server.annotation.Get;
+
 import net.masterthought.cucumber.Configuration;
 import net.masterthought.cucumber.ReportBuilder;
 import org.apache.commons.io.FileUtils;
@@ -19,12 +21,12 @@ class AllScenarioParallelRunner {
 
     private static final DecimalFormat df = new DecimalFormat("0.000");
 
-    @Test
+    @Get
     void runAll() {
         Results results = Runner.path("classpath:features")
                 .outputCucumberJson(true)
                 .outputJunitXml(true)
-                .tags("@Test").parallel(5);
+                .tags("@Get").parallel(5);
         generateReport(results.getReportDir());
         System.out.println("Karate reports are in: " + results.getReportDir());
 

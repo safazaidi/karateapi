@@ -7,7 +7,7 @@
 # Date: 2025-11-16
 # Tags: @api @get
 
-  @Test
+@Test
 Feature: Sample API Test
 
   # Scenario: Perform a GET request and print the status
